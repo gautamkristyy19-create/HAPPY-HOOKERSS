@@ -392,5 +392,22 @@ insert into public.products (
   '[{"name":"Pink & White Blossoms","hex":"#F2D5D8"},{"name":"Cream Daisies","hex":"#FAF6F1"},{"name":"Sage & Blush","hex":"#B7C4B1"}]'::jsonb,
   '["/images/special-floral-charger.jpg","/images/cat-accessories.jpg"]'::jsonb,
   false, true, 14
+),
+(
+  'scrunchie',
+  'Scrunchie',
+  'crochet-accessories',
+  199,
+  249,
+  4.9,
+  54,
+  'Fluffy handmade ruffled crochet scrunchie available in 6 dreamy colorways.',
+  'Soft, bouncy, and super gentle on your hair! Each scrunchie is hand-crocheted around a durable elastic band with plump ruffled stitches that keep ponytails and messy buns looking effortlessly cute without creasing or pulling. Choose from 6 cozy shades.',
+  'Approx. 10–11 cm outer diameter · Standard elastic fit',
+  '100% Soft Acrylic & Cotton Blend Yarn',
+  '1–2 business days',
+  '[{"name":"Cream & Black Bow","hex":"#F4EFE4","imageIndex":0},{"name":"Sky Blue & Cream","hex":"#9CB7CA","imageIndex":1},{"name":"Lavender & Cream","hex":"#B8A3D1","imageIndex":2},{"name":"Peach & Cream Swirl","hex":"#F2A488","imageIndex":3},{"name":"Pink & Grey Marshmallow","hex":"#E7A3B2","imageIndex":4},{"name":"Maroon & Cream","hex":"#5B1822","imageIndex":5}]'::jsonb,
+  '["/images/scrunchie-cream-bow.jpg","/images/scrunchie-blue-cream.jpg","/images/scrunchie-lavender-cream.jpg","/images/scrunchie-peach-swirl.jpg","/images/scrunchie-pink-grey.jpg","/images/scrunchie-maroon-cream.jpg"]'::jsonb,
+  false, true, 30
 )
 on conflict (slug) do nothing;

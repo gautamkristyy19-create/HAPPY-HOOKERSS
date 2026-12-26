@@ -34,7 +34,7 @@ export const CATEGORIES: CategoryInfo[] = [
     name: "Crochet Accessories",
     tagline: "Scrunchies, bows, charger covers & coasters",
     image: "/images/cat-accessories.jpg",
-    count: 4,
+    count: 5,
   },
   {
     slug: "custom-orders",
@@ -55,6 +55,44 @@ export const CATEGORY_LABELS: Record<CategorySlug, string> = {
 };
 
 export const PRODUCTS: Product[] = [
+  {
+    id: "prod-14",
+    slug: "scrunchie",
+    name: "Scrunchie",
+    category: "crochet-accessories",
+    price: 199,
+    originalPrice: 249,
+    rating: 4.9,
+    reviewCount: 54,
+    shortDescription:
+      "Fluffy handmade ruffled crochet scrunchie available in 6 dreamy colorways.",
+    description:
+      "Soft, bouncy, and super gentle on your hair! Each scrunchie is hand-crocheted around a durable elastic band with plump ruffled stitches that keep ponytails and messy buns looking effortlessly cute without creasing or pulling. Choose from 6 cozy shades — or collect a bundle for every outfit.",
+    dimensions: "Approx. 10–11 cm outer diameter · Standard elastic fit",
+    material: "100% Soft Acrylic & Cotton Blend Yarn",
+    careInstructions: "Gentle hand wash in cool water with mild soap. Lay flat to dry in shade.",
+    makingTime: "1–2 business days",
+    colors: [
+      { name: "Cream & Black Bow", hex: "#F4EFE4", imageIndex: 0 },
+      { name: "Sky Blue & Cream", hex: "#9CB7CA", imageIndex: 1 },
+      { name: "Lavender & Cream", hex: "#B8A3D1", imageIndex: 2 },
+      { name: "Peach & Cream Swirl", hex: "#F2A488", imageIndex: 3 },
+      { name: "Pink & Grey Marshmallow", hex: "#E7A3B2", imageIndex: 4 },
+      { name: "Maroon & Cream", hex: "#5B1822", imageIndex: 5 },
+    ],
+    images: [
+      "/images/scrunchie-cream-bow.jpg",
+      "/images/scrunchie-blue-cream.jpg",
+      "/images/scrunchie-lavender-cream.jpg",
+      "/images/scrunchie-peach-swirl.jpg",
+      "/images/scrunchie-pink-grey.jpg",
+      "/images/scrunchie-maroon-cream.jpg",
+    ],
+    isFeatured: false,
+    isNew: true,
+    inStock: true,
+    stockCount: 30,
+  },
   {
     id: "prod-13",
     slug: "floral-vine-charger-cover",

@@ -80,13 +80,17 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
           </div>
 
           {product.images.length > 1 && (
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {product.images.map((img, idx) => (
                 <button
                   key={`${img}-${idx}`}
                   type="button"
-                  onClick={() => setSelectedImage(idx)}
-                  className={`relative h-20 w-20 overflow-hidden rounded-2xl border-2 transition-colors cursor-pointer ${
+                  onClick={() => {
+                    setSelectedImage(idx);
+                    const matchedColor = product.colors.find((c) => c.imageIndex === idx);
+                    if (matchedColor) setSelectedColor(matchedColor.name);
+                  }}
+                  className={`relative h-18 w-18 sm:h-20 sm:w-20 overflow-hidden rounded-2xl border-2 transition-colors cursor-pointer ${
                     selectedImage === idx ? "border-sage-deep" : "border-transparent opacity-75 hover:opacity-100"
                   }`}
                   aria-label={`View image ${idx + 1}`}
@@ -149,7 +153,16 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                     <button
                       key={color.name}
                       type="button"
-                      onClick={() => setSelectedColor(color.name)}
+                      onClick={() => {
+                        setSelectedColor(color.name);
+                        if (
+                          typeof color.imageIndex === "number" &&
+                          color.imageIndex >= 0 &&
+                          color.imageIndex < product.images.length
+                        ) {
+                          setSelectedImage(color.imageIndex);
+                        }
+                      }}
                       className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer ${
                         active
                           ? "border-cocoa bg-cream-soft text-cocoa shadow-sm"
@@ -160,7 +173,13 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                         className="h-4 w-4 rounded-full border border-cocoa/15 flex items-center justify-center"
                         style={{ backgroundColor: color.hex }}
                       >
-                        {active && <Check className="h-2.5 w-2.5 text-cocoa" />}
+                        {active && (
+                          <Check
+                            className={`h-2.5 w-2.5 ${
+                              color.hex.toLowerCase() === "#5b1822" ? "text-white" : "text-cocoa"
+                            }`}
+                          />
+                        )}
                       </span>
                       {color.name}
                     </button>

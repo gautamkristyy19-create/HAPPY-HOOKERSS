@@ -79,6 +79,22 @@ export function ProductCard({ product }: ProductCardProps) {
           {product.shortDescription}
         </p>
 
+        {product.colors.length > 1 && (
+          <div className="mt-2.5 flex items-center gap-1.5" aria-label={`${product.colors.length} colors available`}>
+            {product.colors.slice(0, 6).map((c) => (
+              <span
+                key={c.name}
+                title={c.name}
+                className="h-3.5 w-3.5 rounded-full border border-cocoa/15 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.4)]"
+                style={{ backgroundColor: c.hex }}
+              />
+            ))}
+            <span className="text-[11px] text-cocoa-muted ml-0.5">
+              {product.colors.length} colors
+            </span>
+          </div>
+        )}
+
         <div className="mt-auto pt-4 flex items-center justify-between gap-3">
           <div className="flex items-baseline gap-2">
             <span className="text-base font-semibold text-cocoa">

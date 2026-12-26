@@ -9,6 +9,7 @@ export type CategorySlug =
 export interface ProductColor {
   name: string;
   hex: string;
+  imageIndex?: number;
 }
 
 export interface Product {
