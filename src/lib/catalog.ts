@@ -32,9 +32,9 @@ export const CATEGORIES: CategoryInfo[] = [
   {
     slug: "crochet-accessories",
     name: "Crochet Accessories",
-    tagline: "Scrunchies, bows & cozy coasters",
+    tagline: "Scrunchies, bows, charger covers & coasters",
     image: "/images/cat-accessories.jpg",
-    count: 3,
+    count: 4,
   },
   {
     slug: "custom-orders",
@@ -55,6 +55,37 @@ export const CATEGORY_LABELS: Record<CategorySlug, string> = {
 };
 
 export const PRODUCTS: Product[] = [
+  {
+    id: "prod-13",
+    slug: "floral-vine-charger-cover",
+    name: "Blossom Vine Charger Cover",
+    category: "crochet-accessories",
+    price: 699,
+    originalPrice: 899,
+    rating: 5.0,
+    reviewCount: 42,
+    shortDescription:
+      "Hand-crocheted leafy green vine cable protector with pink & white blossoms and matching pink adapter sleeve.",
+    description:
+      "Turn your everyday charger into the sweetest floral vine! Our special handmade Blossom Vine Charger Cover wraps snugly along your charging cable in bright leaf green yarn, adorned with delicate 3D pastel pink and cream flowers plus tiny leaves. Includes a cozy matching blush pink crochet adapter sleeve for standard phone chargers.",
+    dimensions: "Fits standard 1m USB-C / Lightning cables & 20W adapters",
+    material: "100% Soft Combed Cotton Yarn",
+    careInstructions: "Disconnect before gently spot cleaning with cool water. Air dry fully before use.",
+    makingTime: "2–4 business days",
+    colors: [
+      { name: "Pink & White Blossoms", hex: "#F2D5D8" },
+      { name: "Cream Daisies", hex: "#FAF6F1" },
+      { name: "Sage & Blush", hex: "#B7C4B1" },
+    ],
+    images: [
+      "/images/special-floral-charger.jpg",
+      "/images/cat-accessories.jpg",
+    ],
+    isFeatured: false,
+    isNew: true,
+    inStock: true,
+    stockCount: 14,
+  },
   {
     id: "prod-1",
     slug: "meadow-daisy-tote",

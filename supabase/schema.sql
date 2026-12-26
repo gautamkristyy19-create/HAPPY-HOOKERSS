@@ -375,5 +375,22 @@ insert into public.products (
   '[{"name":"Custom Palette","hex":"#B7C4B1"},{"name":"Pastel Dream","hex":"#F2D5D8"},{"name":"Warm Neutrals","hex":"#EDE4D8"}]'::jsonb,
   '["/images/cat-custom-orders.jpg","/images/hero-crochet.jpg"]'::jsonb,
   false, false, 5
+),
+(
+  'floral-vine-charger-cover',
+  'Blossom Vine Charger Cover',
+  'crochet-accessories',
+  699,
+  899,
+  5.0,
+  42,
+  'Hand-crocheted leafy green vine cable protector with pink & white blossoms and matching pink adapter sleeve.',
+  'Turn your everyday charger into the sweetest floral vine! Our special handmade Blossom Vine Charger Cover wraps snugly along your charging cable in bright leaf green yarn, adorned with delicate 3D pastel pink and cream flowers plus tiny leaves. Includes a cozy matching blush pink crochet adapter sleeve.',
+  'Fits standard 1m USB-C / Lightning cables & 20W adapters',
+  '100% Soft Combed Cotton Yarn',
+  '2–4 business days',
+  '[{"name":"Pink & White Blossoms","hex":"#F2D5D8"},{"name":"Cream Daisies","hex":"#FAF6F1"},{"name":"Sage & Blush","hex":"#B7C4B1"}]'::jsonb,
+  '["/images/special-floral-charger.jpg","/images/cat-accessories.jpg"]'::jsonb,
+  false, true, 14
 )
 on conflict (slug) do nothing;

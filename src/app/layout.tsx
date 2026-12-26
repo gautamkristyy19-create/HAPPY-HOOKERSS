@@ -25,6 +25,10 @@ export const metadata: Metadata = {
     default: "Happy Hookers — Handmade with Love ♡",
     template: "%s | Happy Hookers",
   },
+  icons: {
+    icon: "/images/logo.jpg",
+    apple: "/images/logo.jpg",
+  },
   description:
     "Discover minimal, cute, and cozy handmade crochet bags, floral totes, keychains, and custom crochet creations crafted with love in India.",
   keywords: [
