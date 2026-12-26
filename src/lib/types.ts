@@ -10,6 +10,7 @@ export interface ProductColor {
   name: string;
   hex: string;
   imageIndex?: number;
+  price?: number;
 }
 
 export interface Product {

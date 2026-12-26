@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, CreditCard, Lock, Smartphone, Truck } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
-import { PRODUCTS, PROMO_CODES } from "@/lib/catalog";
+import { getProductColorPrice, PRODUCTS, PROMO_CODES } from "@/lib/catalog";
 import { formatINR } from "@/lib/format";
 import type { OrderRecord } from "@/lib/types";
 
@@ -35,7 +35,13 @@ function CheckoutContent() {
       cart
         .map((ci) => {
           const product = PRODUCTS.find((p) => p.slug === ci.productSlug);
-          return product ? { ...ci, product } : null;
+          if (!product) return null;
+          const colorMatch = product.colors.find((c) => c.name === ci.color);
+          const image =
+            typeof colorMatch?.imageIndex === "number" && product.images[colorMatch.imageIndex]
+              ? product.images[colorMatch.imageIndex]
+              : product.images[0];
+          return { ...ci, product, unitPrice: getProductColorPrice(product, ci.color), image };
         })
         .filter((x): x is NonNullable<typeof x> => Boolean(x)),
     [cart]
@@ -333,10 +339,10 @@ function CheckoutContent() {
           <h2 className="font-serif text-2xl font-medium text-cocoa mb-5">Your Creations</h2>
 
           <div className="space-y-4 max-h-80 overflow-y-auto pr-1 border-b border-border-warm pb-5">
-            {enrichedItems.map(({ product, color, quantity }) => (
+            {enrichedItems.map(({ product, color, quantity, unitPrice, image }) => (
               <div key={`${product.slug}-${color}`} className="flex items-center gap-3.5">
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-beige/50">
-                  <Image src={product.images[0]} alt={product.name} fill sizes="64px" className="object-cover" />
+                  <Image src={image} alt={product.name} fill sizes="64px" className="object-cover" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-serif text-base font-medium text-cocoa truncate">
@@ -347,7 +353,7 @@ function CheckoutContent() {
                   </p>
                 </div>
                 <p className="text-sm font-medium text-cocoa">
-                  {formatINR(product.price * quantity)}
+                  {formatINR(unitPrice * quantity)}
                 </p>
               </div>
             ))}

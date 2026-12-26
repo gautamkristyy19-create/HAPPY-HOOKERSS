@@ -18,7 +18,7 @@ import {
 import { useStore } from "@/components/providers/StoreProvider";
 import { StarRating } from "@/components/ui/StarRating";
 import { ProductCard } from "@/components/shop/ProductCard";
-import { CATEGORY_LABELS } from "@/lib/catalog";
+import { CATEGORY_LABELS, getProductColorPrice } from "@/lib/catalog";
 import { formatINR } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
@@ -36,6 +36,10 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
   const [quantity, setQuantity] = useState(1);
 
   const saved = isWishlisted(product.slug);
+  const activePrice = getProductColorPrice(product, selectedColor);
+  const hasVariantPrices = product.colors.some(
+    (c) => typeof c.price === "number" && c.price !== product.price
+  );
 
   function handleBuyNow() {
     addToCart(product.slug, selectedColor, quantity);
@@ -126,9 +130,9 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
 
           <div className="mt-5 flex items-baseline gap-3">
             <span className="text-2xl sm:text-3xl font-semibold text-cocoa">
-              {formatINR(product.price)}
+              {formatINR(activePrice)}
             </span>
-            {product.originalPrice && (
+            {!hasVariantPrices && product.originalPrice && (
               <span className="text-base text-cocoa-muted line-through">
                 {formatINR(product.originalPrice)}
               </span>
@@ -182,6 +186,11 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                         )}
                       </span>
                       {color.name}
+                      {typeof color.price === "number" && (
+                        <span className="text-[11px] text-cocoa-muted font-normal">
+                          · {formatINR(color.price)}
+                        </span>
+                      )}
                     </button>
                   );
                 })}

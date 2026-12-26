@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { Check, Heart, ShoppingBag, X } from "lucide-react";
-import { PRODUCTS } from "@/lib/catalog";
+import { getProductColorPrice, PRODUCTS } from "@/lib/catalog";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import type { CartItem, OrderRecord, UserProfile } from "@/lib/types";
 
@@ -306,7 +306,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     () =>
       cart.reduce((sum, item) => {
         const product = PRODUCTS.find((p) => p.slug === item.productSlug);
-        return sum + (product?.price ?? 0) * item.quantity;
+        const unitPrice = product ? getProductColorPrice(product, item.color) : 0;
+        return sum + unitPrice * item.quantity;
       }, 0),
     [cart]
   );
@@ -406,12 +407,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         .map((ci) => {
           const product = PRODUCTS.find((p) => p.slug === ci.productSlug);
           if (!product) return null;
+          const colorMatch = product.colors.find((c) => c.name === ci.color);
+          const colorImage =
+            typeof colorMatch?.imageIndex === "number" && product.images[colorMatch.imageIndex]
+              ? product.images[colorMatch.imageIndex]
+              : product.images[0];
           return {
             productSlug: product.slug,
             name: product.name,
-            image: product.images[0],
+            image: colorImage,
             color: ci.color,
-            price: product.price,
+            price: getProductColorPrice(product, ci.color),
             quantity: ci.quantity,
           };
         })

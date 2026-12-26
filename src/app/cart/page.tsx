@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Minus, Plus, ShoppingBag, Tag, Trash2 } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
-import { PRODUCTS, PROMO_CODES } from "@/lib/catalog";
+import { getProductColorPrice, PRODUCTS, PROMO_CODES } from "@/lib/catalog";
 import { formatINR } from "@/lib/format";
 
 export default function CartPage() {
@@ -16,7 +16,13 @@ export default function CartPage() {
   const enrichedItems = cart
     .map((ci) => {
       const product = PRODUCTS.find((p) => p.slug === ci.productSlug);
-      return product ? { ...ci, product } : null;
+      if (!product) return null;
+      const colorMatch = product.colors.find((c) => c.name === ci.color);
+      const image =
+        typeof colorMatch?.imageIndex === "number" && product.images[colorMatch.imageIndex]
+          ? product.images[colorMatch.imageIndex]
+          : product.images[0];
+      return { ...ci, product, unitPrice: getProductColorPrice(product, ci.color), image };
     })
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
@@ -67,7 +73,7 @@ export default function CartPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Cart Items */}
           <div className="lg:col-span-8 space-y-4">
-            {enrichedItems.map(({ product, color, quantity }) => (
+            {enrichedItems.map(({ product, color, quantity, unitPrice, image }) => (
               <div
                 key={`${product.slug}-${color}`}
                 className="flex flex-col sm:flex-row gap-5 rounded-3xl bg-cream-soft border border-border-warm p-4 sm:p-5 shadow-[var(--shadow-card)]"
@@ -77,7 +83,7 @@ export default function CartPage() {
                   className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-beige/50"
                 >
                   <Image
-                    src={product.images[0]}
+                    src={image}
                     alt={product.name}
                     fill
                     sizes="112px"
@@ -130,7 +136,7 @@ export default function CartPage() {
                     </div>
 
                     <p className="text-base font-semibold text-cocoa">
-                      {formatINR(product.price * quantity)}
+                      {formatINR(unitPrice * quantity)}
                     </p>
                   </div>
                 </div>

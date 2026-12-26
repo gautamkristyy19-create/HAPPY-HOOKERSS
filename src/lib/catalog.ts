@@ -60,25 +60,25 @@ export const PRODUCTS: Product[] = [
     slug: "scrunchie",
     name: "Scrunchie",
     category: "crochet-accessories",
-    price: 199,
-    originalPrice: 249,
+    price: 120,
+    originalPrice: null,
     rating: 4.9,
     reviewCount: 54,
     shortDescription:
-      "Fluffy handmade ruffled crochet scrunchie available in 6 dreamy colorways.",
+      "Fluffy handmade ruffled crochet scrunchie in 6 shades — ₹120 to ₹150.",
     description:
-      "Soft, bouncy, and super gentle on your hair! Each scrunchie is hand-crocheted around a durable elastic band with plump ruffled stitches that keep ponytails and messy buns looking effortlessly cute without creasing or pulling. Choose from 6 cozy shades — or collect a bundle for every outfit.",
+      "Soft, bouncy, and super gentle on your hair! Each scrunchie is hand-crocheted around a durable elastic band with plump ruffled stitches that keep ponytails and messy buns looking effortlessly cute without creasing or pulling. Choose from 6 cozy shades — Pink Bow Belle 🎀, Blueberry Cloud, and Lavender Puff (₹150), or Peachy Bloom, Rosy Mist, and Cherry Cocoa (₹120).",
     dimensions: "Approx. 10–11 cm outer diameter · Standard elastic fit",
     material: "100% Soft Acrylic & Cotton Blend Yarn",
     careInstructions: "Gentle hand wash in cool water with mild soap. Lay flat to dry in shade.",
     makingTime: "1–2 business days",
     colors: [
-      { name: "Cream & Black Bow", hex: "#F4EFE4", imageIndex: 0 },
-      { name: "Sky Blue & Cream", hex: "#9CB7CA", imageIndex: 1 },
-      { name: "Lavender & Cream", hex: "#B8A3D1", imageIndex: 2 },
-      { name: "Peach & Cream Swirl", hex: "#F2A488", imageIndex: 3 },
-      { name: "Pink & Grey Marshmallow", hex: "#E7A3B2", imageIndex: 4 },
-      { name: "Maroon & Cream", hex: "#5B1822", imageIndex: 5 },
+      { name: "Pink Bow Belle 🎀", hex: "#F4EFE4", imageIndex: 0, price: 150 },
+      { name: "Blueberry Cloud", hex: "#9CB7CA", imageIndex: 1, price: 150 },
+      { name: "Lavender Puff", hex: "#B8A3D1", imageIndex: 2, price: 150 },
+      { name: "Peachy Bloom", hex: "#F2A488", imageIndex: 3, price: 120 },
+      { name: "Rosy Mist", hex: "#E7A3B2", imageIndex: 4, price: 120 },
+      { name: "Cherry Cocoa", hex: "#5B1822", imageIndex: 5, price: 120 },
     ],
     images: [
       "/images/scrunchie-cream-bow.jpg",
@@ -526,6 +526,19 @@ export const PROMO_CODES: Record<string, { percent: number; label: string }> = {
   LOVE10: { percent: 10, label: "10% off your handmade order" },
   HAPPY15: { percent: 15, label: "15% off welcome offer" },
 };
+
+export function getProductColorPrice(product: Product, colorName: string): number {
+  const matched = product.colors.find((c) => c.name === colorName);
+  return matched?.price ?? product.price;
+}
+
+export function getProductPriceRange(product: Product): { min: number; max: number } {
+  const prices = product.colors
+    .map((c) => c.price)
+    .filter((p): p is number => typeof p === "number");
+  if (prices.length === 0) return { min: product.price, max: product.price };
+  return { min: Math.min(...prices), max: Math.max(...prices) };
+}
 
 export function getProductBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Heart, ShoppingBag } from "lucide-react";
 import { useStore } from "@/components/providers/StoreProvider";
 import { StarRating } from "@/components/ui/StarRating";
+import { getProductPriceRange } from "@/lib/catalog";
 import { formatINR } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
@@ -16,6 +17,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const { addToCart, toggleWishlist, isWishlisted } = useStore();
   const saved = isWishlisted(product.slug);
   const defaultColor = product.colors[0]?.name ?? "Cream";
+  const priceRange = getProductPriceRange(product);
+  const hasPriceRange = priceRange.min !== priceRange.max;
 
   const discountPercent =
     product.originalPrice && product.originalPrice > product.price
@@ -98,9 +101,11 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="mt-auto pt-4 flex items-center justify-between gap-3">
           <div className="flex items-baseline gap-2">
             <span className="text-base font-semibold text-cocoa">
-              {formatINR(product.price)}
+              {hasPriceRange
+                ? `${formatINR(priceRange.min)}–${formatINR(priceRange.max)}`
+                : formatINR(product.price)}
             </span>
-            {product.originalPrice && (
+            {!hasPriceRange && product.originalPrice && (
               <span className="text-xs text-cocoa-muted line-through">
                 {formatINR(product.originalPrice)}
               </span>
