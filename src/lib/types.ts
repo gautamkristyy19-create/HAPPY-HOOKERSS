@@ -3,6 +3,7 @@ export type CategorySlug =
   | "tote-bags"
   | "flower-bags"
   | "keychains"
+  | "scrunchies"
   | "crochet-accessories"
   | "custom-orders";
 

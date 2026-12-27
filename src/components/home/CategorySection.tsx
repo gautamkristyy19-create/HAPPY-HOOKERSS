@@ -18,12 +18,12 @@ export function CategorySection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-7">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-7">
           {CATEGORIES.map((category) => (
             <Link
               key={category.slug}
               href={`/shop?category=${category.slug}`}
-              className="group rounded-3xl bg-cream-soft border border-border-warm/80 overflow-hidden shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-shadow duration-300"
+              className="group w-[calc(50%-0.5rem)] md:w-[calc(33.333%-1rem)] lg:w-[calc(25%-1.35rem)] rounded-3xl bg-cream-soft border border-border-warm/80 overflow-hidden shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] transition-shadow duration-300"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-beige/50">
                 <Image
