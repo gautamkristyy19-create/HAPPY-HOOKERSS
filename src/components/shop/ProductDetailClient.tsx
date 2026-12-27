@@ -180,7 +180,9 @@ export function ProductDetailClient({ product, related }: ProductDetailClientPro
                         {active && (
                           <Check
                             className={`h-2.5 w-2.5 ${
-                              color.hex.toLowerCase() === "#5b1822" ? "text-white" : "text-cocoa"
+                              ["#5b1822", "#1e1c21"].includes(color.hex.toLowerCase())
+                                ? "text-white"
+                                : "text-cocoa"
                             }`}
                           />
                         )}

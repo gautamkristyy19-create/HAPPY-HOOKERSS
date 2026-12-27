@@ -2,6 +2,13 @@ import type { CategoryInfo, CategorySlug, Product, ReviewItem } from "./types";
 
 export const CATEGORIES: CategoryInfo[] = [
   {
+    slug: "bags",
+    name: "Bags",
+    tagline: "Pearl-handle mini bow pouches & more",
+    image: "/images/mini-muse-pink.jpg",
+    count: 1,
+  },
+  {
     slug: "crochet-bags",
     name: "Crochet Bags",
     tagline: "Soft silhouettes for everyday wear",
@@ -53,6 +60,7 @@ export const CATEGORIES: CategoryInfo[] = [
 ];
 
 export const CATEGORY_LABELS: Record<CategorySlug, string> = {
+  bags: "Bags",
   "crochet-bags": "Crochet Bags",
   "tote-bags": "Tote Bags",
   "flower-bags": "Flower Bags",
@@ -63,6 +71,38 @@ export const CATEGORY_LABELS: Record<CategorySlug, string> = {
 };
 
 export const PRODUCTS: Product[] = [
+  {
+    id: "prod-mini-muse",
+    slug: "mini-muse",
+    name: "Mini Muse",
+    category: "bags",
+    price: 499,
+    originalPrice: null,
+    rating: 5.0,
+    reviewCount: 28,
+    shortDescription:
+      "Adorable pearl-handle crochet mini bow pouch in 3 dreamy colorways.",
+    description:
+      "Meet Mini Muse — our dainty handmade crochet mini pouch finished with a lustrous pearl beaded strap and a sweet hand-tied ribbon bow on the flap. Perfectly sized for lip gloss, cards, AirPods, coins, or tiny daily essentials. Pick your favorite color below!",
+    dimensions: "Approx. 10 cm × 8 cm · Pearl beaded strap",
+    material: "100% Soft Combed Cotton Yarn & Pearl Beads",
+    careInstructions: "Spot clean gently with cool water and a soft cloth. Air dry flat.",
+    makingTime: "2–4 business days",
+    colors: [
+      { name: "Blush Pink & White", hex: "#F29CA8", imageIndex: 0 },
+      { name: "Black & Lavender", hex: "#1E1C21", imageIndex: 1 },
+      { name: "Baby Blue & Pink", hex: "#9BBAD1", imageIndex: 2 },
+    ],
+    images: [
+      "/images/mini-muse-pink.jpg",
+      "/images/mini-muse-black.jpg",
+      "/images/mini-muse-blue.jpg",
+    ],
+    isFeatured: false,
+    isNew: true,
+    inStock: true,
+    stockCount: 15,
+  },
   {
     id: "prod-scrunchie-1",
     slug: "pink-bow-belle-scrunchie",

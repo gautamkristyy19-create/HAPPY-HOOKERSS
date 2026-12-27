@@ -11,6 +11,7 @@ create table if not exists public.products (
   slug text unique not null,
   name text not null,
   category text not null check (category in (
+    'bags',
     'crochet-bags',
     'tote-bags',
     'flower-bags',
@@ -495,5 +496,22 @@ insert into public.products (
   '[{"name":"Maroon & Cream","hex":"#5B1822"}]'::jsonb,
   '["/images/scrunchie-maroon-cream.jpg"]'::jsonb,
   false, true, 18
+),
+(
+  'mini-muse',
+  'Mini Muse',
+  'bags',
+  499,
+  null,
+  5.0,
+  28,
+  'Adorable pearl-handle crochet mini bow pouch in 3 dreamy colorways.',
+  'Meet Mini Muse — our dainty handmade crochet mini pouch finished with a lustrous pearl beaded strap and a sweet hand-tied ribbon bow on the flap. Perfectly sized for lip gloss, cards, AirPods, coins, or tiny daily essentials.',
+  'Approx. 10 cm × 8 cm · Pearl beaded strap',
+  '100% Soft Combed Cotton Yarn & Pearl Beads',
+  '2–4 business days',
+  '[{"name":"Blush Pink & White","hex":"#F29CA8","imageIndex":0},{"name":"Black & Lavender","hex":"#1E1C21","imageIndex":1},{"name":"Baby Blue & Pink","hex":"#9BBAD1","imageIndex":2}]'::jsonb,
+  '["/images/mini-muse-pink.jpg","/images/mini-muse-black.jpg","/images/mini-muse-blue.jpg"]'::jsonb,
+  false, true, 15
 )
 on conflict (slug) do nothing;
