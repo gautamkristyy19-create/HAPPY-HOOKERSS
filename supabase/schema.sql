@@ -501,7 +501,7 @@ insert into public.products (
   'mini-muse',
   'Mini Muse',
   'bags',
-  499,
+  200,
   null,
   5.0,
   28,

@@ -76,7 +76,7 @@ export const PRODUCTS: Product[] = [
     slug: "mini-muse",
     name: "Mini Muse",
     category: "bags",
-    price: 499,
+    price: 200,
     originalPrice: null,
     rating: 5.0,
     reviewCount: 28,
