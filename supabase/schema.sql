@@ -13,6 +13,7 @@ create table if not exists public.products (
   category text not null check (category in (
     'bags',
     'pouches',
+    'airpods-case',
     'crochet-bags',
     'tote-bags',
     'flower-bags',
@@ -565,5 +566,22 @@ insert into public.products (
   '[{"name":"Cream & Pink Heart","hex":"#F7BAC5"}]'::jsonb,
   '["/images/pouch-strawberry-bloom.jpg"]'::jsonb,
   false, true, 15
+),
+(
+  'snuggle-bear-podcase',
+  'Snuggle Bear Podcase',
+  'airpods-case',
+  200,
+  null,
+  5.0,
+  20,
+  'Cozy cream teddy bear hand-crocheted AirPods pouch with cute stitched face.',
+  'Keep your earbuds safe and unbearably cute! Our Snuggle Bear Podcase is hand-crocheted from soft butter-cream cotton yarn with adorable bear ears, embroidered black eyes and snout, and a handy braided drawstring loop.',
+  'Fits standard AirPods & compact wireless earbud cases',
+  '100% Soft Combed Cotton Yarn',
+  '1–3 business days',
+  '[{"name":"Warm Cream Bear","hex":"#F3E5C8"}]'::jsonb,
+  '["/images/podcase-snuggle-bear.jpg"]'::jsonb,
+  false, true, 16
 )
 on conflict (slug) do nothing;

@@ -16,6 +16,13 @@ export const CATEGORIES: CategoryInfo[] = [
     count: 3,
   },
   {
+    slug: "airpods-case",
+    name: "AirPods Case",
+    tagline: "Cozy handmade cases for your earbuds",
+    image: "/images/podcase-snuggle-bear.jpg",
+    count: 1,
+  },
+  {
     slug: "crochet-bags",
     name: "Crochet Bags",
     tagline: "Soft silhouettes for everyday wear",
@@ -69,6 +76,7 @@ export const CATEGORIES: CategoryInfo[] = [
 export const CATEGORY_LABELS: Record<CategorySlug, string> = {
   bags: "Bags",
   pouches: "Pouches",
+  "airpods-case": "AirPods Case",
   "crochet-bags": "Crochet Bags",
   "tote-bags": "Tote Bags",
   "flower-bags": "Flower Bags",
@@ -110,6 +118,30 @@ export const PRODUCTS: Product[] = [
     isNew: true,
     inStock: true,
     stockCount: 15,
+  },
+  {
+    id: "prod-podcase-1",
+    slug: "snuggle-bear-podcase",
+    name: "Snuggle Bear Podcase",
+    category: "airpods-case",
+    price: 200,
+    originalPrice: null,
+    rating: 5.0,
+    reviewCount: 20,
+    shortDescription:
+      "Cozy cream teddy bear hand-crocheted AirPods pouch with cute stitched face.",
+    description:
+      "Keep your earbuds safe and unbearably cute! Our Snuggle Bear Podcase is hand-crocheted from soft butter-cream cotton yarn with adorable bear ears, embroidered black eyes and snout, and a handy braided drawstring loop so it slips easily onto your keys or tote.",
+    dimensions: "Fits standard AirPods & compact wireless earbud cases",
+    material: "100% Soft Combed Cotton Yarn",
+    careInstructions: "Gentle hand wash in cool water. Reshape and lay flat to dry.",
+    makingTime: "1–3 business days",
+    colors: [{ name: "Warm Cream Bear", hex: "#F3E5C8" }],
+    images: ["/images/podcase-snuggle-bear.jpg"],
+    isFeatured: false,
+    isNew: true,
+    inStock: true,
+    stockCount: 16,
   },
   {
     id: "prod-pouch-1",

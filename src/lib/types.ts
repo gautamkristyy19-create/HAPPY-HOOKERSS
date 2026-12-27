@@ -1,6 +1,7 @@
 export type CategorySlug =
   | "bags"
   | "pouches"
+  | "airpods-case"
   | "crochet-bags"
   | "tote-bags"
   | "flower-bags"
